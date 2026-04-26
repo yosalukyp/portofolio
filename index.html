@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yosa Luky Prasetyo - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --red:#C0392B;--red-dark:#922B21;--red-light:#FDEDEC;
+    --charcoal:#1C2833;--slate:#2E4053;--mist:#F2F3F4;
+    --text:#1C2833;--text-muted:#5D6D7E;--white:#fff;
+    --border:#DDE1E7;--gold:#B7950B;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--red);letter-spacing:0.05em}
+  .nav-links{display:flex;gap:1.75rem;list-style:none}
+  .nav-links a{font-size:13px;color:var(--text-muted);text-decoration:none;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover{color:var(--red)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;background:linear-gradient(135deg,#fff 0%,#fff 55%,var(--red-light) 55%,var(--red-light) 100%)}
+  .hero-inner{max-width:1100px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .hero-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:var(--red);background:var(--red-light);padding:5px 14px;border-radius:2px;margin-bottom:1.25rem;border:1px solid rgba(192,57,43,0.2)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.5rem,5vw,3.8rem);line-height:1.1;color:var(--charcoal);margin-bottom:1rem}
+  .hero h1 span{color:var(--red);font-style:italic}
+  .hero-sub{font-size:15px;color:var(--text-muted);line-height:1.7;max-width:420px;margin-bottom:2rem}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--red);color:#fff;padding:12px 28px;border-radius:3px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-outline{border:1.5px solid var(--charcoal);color:var(--charcoal);padding:12px 28px;border-radius:3px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.04em;transition:all 0.2s}
+  .btn-outline:hover{background:var(--charcoal);color:#fff}
+  .hero-card{background:#fff;border-radius:8px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.1);position:relative}
+  .hero-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:2.5rem;color:#fff;margin:0 auto 1.25rem;border:4px solid #fff;box-shadow:0 8px 24px rgba(192,57,43,0.3)}
+  .hero-name{text-align:center;font-family:'DM Serif Display',serif;font-size:1.4rem;margin-bottom:4px}
+  .hero-title{text-align:center;font-size:12px;color:var(--text-muted);font-family:'DM Mono',monospace;letter-spacing:0.08em;margin-bottom:1.5rem}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--border);padding-top:1.25rem}
+  .stat{text-align:center}
+  .stat-num{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--red)}
+  .stat-label{font-size:11px;color:var(--text-muted);margin-top:2px}
+  .hero-badge{position:absolute;top:-12px;right:20px;background:var(--charcoal);color:#fff;font-family:'DM Mono',monospace;font-size:10px;padding:5px 12px;border-radius:2px;letter-spacing:0.1em}
+
+  /* SECTION COMMON */
+  section{padding:5rem 2rem}
+  .section-inner{max-width:1100px;margin:0 auto}
+  .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;color:var(--red);margin-bottom:0.5rem}
+  .section-title{font-family:'DM Serif Display',serif;font-size:2.2rem;margin-bottom:2.5rem;color:var(--charcoal)}
+
+  /* SKILLS */
+  .skills{background:var(--mist)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+  .skill-card{background:#fff;border-radius:6px;padding:1.25rem;border:1px solid var(--border);text-align:center;transition:transform 0.2s,box-shadow 0.2s}
+  .skill-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+  .skill-icon{width:44px;height:44px;border-radius:8px;background:var(--red-light);border:1px solid rgba(192,57,43,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;font-size:20px}
+  .skill-name{font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:3px}
+  .skill-level{font-size:11px;color:var(--text-muted);font-family:'DM Mono',monospace}
+  .skill-bar-wrap{height:3px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
+  .skill-bar{height:100%;background:var(--red);border-radius:2px;transition:width 1s ease}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .project-card{border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s}
+  .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1)}
+  .project-top{height:8px;background:linear-gradient(90deg,var(--red),var(--red-dark))}
+  .project-body{padding:1.5rem}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.75rem}
+  .tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.06em;padding:3px 10px;border-radius:2px;background:var(--red-light);color:var(--red-dark);border:1px solid rgba(192,57,43,0.15)}
+  .project-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:0.5rem;color:var(--charcoal)}
+  .project-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+  /* TIMELINE */
+  .timeline{background:var(--charcoal)}
+  .timeline .section-label{color:#E74C3C}
+  .timeline .section-title{color:#fff}
+  .tl-items{display:flex;flex-direction:column;gap:0}
+  .tl-item{display:grid;grid-template-columns:140px 1px 1fr;gap:0 1.5rem;position:relative}
+  .tl-year{font-family:'DM Mono',monospace;font-size:12px;color:#E74C3C;text-align:right;padding-top:4px;padding-bottom:2rem}
+  .tl-line{background:#3D5166;position:relative;display:flex;justify-content:center}
+  .tl-dot{width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff;position:absolute;top:4px;left:50%;transform:translateX(-50%)}
+  .tl-content{padding-bottom:2rem;padding-top:0}
+  .tl-role{font-family:'DM Serif Display',serif;font-size:1.05rem;color:#fff;margin-bottom:2px}
+  .tl-company{font-family:'DM Mono',monospace;font-size:11px;color:#85929E;letter-spacing:0.06em;margin-bottom:6px}
+  .tl-desc{font-size:13px;color:#85929E;line-height:1.6}
+
+  /* EDUCATION */
+  .education{background:var(--mist)}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .edu-card{background:#fff;border-radius:8px;padding:1.75rem;border:1px solid var(--border)}
+  .edu-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--red);background:var(--red-light);padding:4px 10px;border-radius:2px;display:inline-block;margin-bottom:0.75rem;border:1px solid rgba(192,57,43,0.2)}
+  .edu-name{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:4px;color:var(--charcoal)}
+  .edu-detail{font-size:13px;color:var(--text-muted);line-height:1.6}
+  .edu-ipk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--charcoal);color:#fff;font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;border-radius:3px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .contact-desc{font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem}
+  .contact-info{display:flex;flex-direction:column;gap:12px}
+  .contact-row{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--mist);border-radius:6px;border:1px solid var(--border)}
+  .contact-icon{width:36px;height:36px;background:var(--red-light);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .contact-text{font-size:13px;color:var(--charcoal);font-weight:500}
+  .contact-sub{font-size:12px;color:var(--text-muted)}
+  .contact-form-side{background:var(--mist);border-radius:8px;padding:2rem;border:1px solid var(--border)}
+  .form-title{font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:1.25rem;color:var(--charcoal)}
+  .soft-skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+  .soft-tag{font-size:12px;border:1px solid var(--border);padding:6px 14px;border-radius:20px;color:var(--text-muted);background:#fff}
+
+  /* FORM INPUT */
+  .form-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:5px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;background:#fff;color:var(--text);transition:border-color 0.2s}
+  .form-input:focus{border-color:var(--red)}
+  textarea.form-input{resize:vertical}
+
+  /* FOOTER */
+  footer{background:var(--charcoal);color:#85929E;text-align:center;padding:1.5rem;font-size:12px;font-family:'DM Mono',monospace;letter-spacing:0.06em}
+
+  @media(max-width:768px){
+    .hero-inner,.projects-grid,.edu-grid,.contact-grid{grid-template-columns:1fr}
+    .hero{background:#fff}
+    .tl-item{grid-template-columns:90px 1px 1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGASI -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">YLP // portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">INFORMATICS ENGINEER &amp; BACKEND DEVELOPER</div>
+      <h1>Yosa Luky<br><span>Prasetyo</span></h1>
+      <p class="hero-sub">Backend developer berpengalaman dengan keahlian Node.js, MySQL, dan optimalisasi performa server. Lulusan S1 Teknik Informatika dengan rekam jejak di industri teknologi dan manufaktur.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">Lihat Proyek</a>
+        <a href="#contact" class="btn-outline">Hubungi Saya</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-badge">AVAILABLE FOR HIRE</div>
+        <img src="foto.jpeg" alt="Yosa Luky Prasetyo" class="hero-avatar" style="object-fit:cover;">
+        <div class="hero-name">Yosa Luky Prasetyo</div>
+        <div class="hero-title">S.KOM &middot; BACKEND DEVELOPER</div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">3.75</div><div class="stat-label">IPK Cumlaude</div></div>
+          <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Tahun Pengalaman</div></div>
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Perusahaan</div></div>
+          <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Proyek Selesai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-inner">
+    <div class="section-label">TECHNICAL EXPERTISE</div>
+    <div class="section-title">Keahlian Teknis</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⬡</div>
+        <div class="skill-name">Node.js</div>
+        <div class="skill-level">Backend Development</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <div class="skill-name">MySQL</div>
+        <div class="skill-level">Database Design</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◻</div>
+        <div class="skill-name">Microsoft Office</div>
+        <div class="skill-level">Data &amp; Reporting</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">▣</div>
+        <div class="skill-name">Analisis Data</div>
+        <div class="skill-level">Excel &amp; Reporting</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◆</div>
+        <div class="skill-name">Network Admin</div>
+        <div class="skill-level">Server &amp; Infrastructure</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◎</div>
+        <div class="skill-name">Canva Design</div>
+        <div class="skill-level">Visual Communication</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#fff;padding:5rem 2rem">
+  <div class="section-inner">
+    <div class="section-label">BACKEND DEVELOPMENT</div>
+    <div class="section-title">Proyek Unggulan</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">NODE.JS</span><span class="tag">MYSQL</span><span class="tag">REST API</span></div>
+          <div class="project-title">Sistem Manajemen Inventaris</div>
+          <p class="project-desc">Membangun REST API backend untuk manajemen stok barang dengan autentikasi JWT, real-time update, dan laporan otomatis. Performa query dioptimalkan hingga 60% lebih cepat.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">NODE.JS</span><span class="tag">DATABASE</span><span class="tag">OPTIMIZATION</span></div>
+          <div class="project-title">Optimalisasi Database Perusahaan</div>
+          <p class="project-desc">Perancangan ulang skema database relasional untuk sistem ERP, termasuk indexing strategis, stored procedures, dan monitoring performa server secara real-time.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">NETWORK</span><span class="tag">SERVER</span><span class="tag">ADMIN</span></div>
+          <div class="project-title">Infrastruktur Jaringan Korporat</div>
+          <p class="project-desc">Konfigurasi dan maintenance jaringan LAN/WAN untuk kantor pusat, termasuk setup server lokal, firewall, dan sistem backup otomatis harian.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="tag">EXCEL</span><span class="tag">DATA ANALYSIS</span><span class="tag">REPORTING</span></div>
+          <div class="project-title">Dashboard Analisis Penjualan</div>
+          <p class="project-desc">Pengembangan dashboard laporan penjualan otomatis menggunakan Excel Macro dan integrasi database, memangkas waktu pelaporan dari 4 jam menjadi 15 menit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="timeline" id="experience">
+  <div class="section-inner">
+    <div class="section-label">CAREER JOURNEY</div>
+    <div class="section-title">Pengalaman Kerja</div>
+    <div class="tl-items">
+      <div class="tl-item">
+        <div class="tl-year">2023–2025</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Programmer Backend</div>
+          <div class="tl-company">CV MURIA MEDIATECH</div>
+          <div class="tl-desc">Pengembangan dan pemeliharaan sistem backend menggunakan Node.js dan MySQL. Merancang arsitektur database, mengoptimalkan performa server, serta membangun REST API untuk kebutuhan aplikasi web perusahaan.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021–2023</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Admin Jaringan</div>
+          <div class="tl-company">PT HEPRA TEKNOLOGI INDONESIA</div>
+          <div class="tl-desc">Mengelola dan mengkonfigurasi infrastruktur jaringan perusahaan, termasuk server management, monitoring sistem, troubleshooting konektivitas, dan keamanan jaringan internal.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2019–2021</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Quality Control</div>
+          <div class="tl-company">PT. DUA KELINCI</div>
+          <div class="tl-desc">Verifikasi dan inspeksi kualitas produk sesuai standar industri, dokumentasi laporan QC, analisis data defect, serta koordinasi dengan tim produksi untuk peningkatan proses.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2017–2019</div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-role">Administrasi</div>
+          <div class="tl-company">MISTER BURGER</div>
+          <div class="tl-desc">Rekapitulasi penjualan harian dan bulanan, pengelolaan stok bahan baku, serta koordinasi operasional toko. Membangun kebiasaan ketelitian dan manajemen data yang kuat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-inner">
+    <div class="section-label">ACADEMIC BACKGROUND</div>
+    <div class="section-title">Pendidikan &amp; Sertifikasi</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-badge">S1 TEKNIK INFORMATIKA</div>
+        <div class="edu-name">Universitas Semarang</div>
+        <div class="edu-detail">Program studi Teknik Informatika dengan fokus pada pengembangan perangkat lunak, basis data, dan jaringan komputer. Aktif dalam berbagai proyek riset dan pengembangan sistem.</div>
+        <div><div class="edu-ipk">&#9733; IPK 3.75 &mdash; Sangat Memuaskan</div></div>
+      </div>
+      <div>
+        <div class="edu-card" style="margin-bottom:1rem">
+          <div class="edu-badge">CERTIFICATION</div>
+          <div class="edu-name">Data Analysis with Ms. Excel</div>
+          <div class="edu-detail">Analisis data profesional menggunakan Microsoft Excel — pivot tables, visualisasi data, macro automation, dan statistical analysis untuk pengambilan keputusan bisnis.</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-badge">CERTIFICATION</div>
+          <div class="edu-name">TOEFL — English Proficiency</div>
+          <div class="edu-detail">Sertifikasi kemampuan bahasa Inggris internasional, mendukung kemampuan membaca dokumentasi teknis dan komunikasi profesional di lingkungan global.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#fff;padding:5rem 2rem">
+  <div class="section-inner">
+    <div class="section-label">GET IN TOUCH</div>
+    <div class="section-title">Hubungi Saya</div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">Terbuka untuk peluang kerja, kolaborasi proyek, atau sekadar diskusi seputar teknologi. Jangan ragu untuk menghubungi saya!</p>
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="contact-icon">✉</div>
+            <div>
+              <div class="contact-text">yosaluky@gmail.com</div>
+              <div class="contact-sub">Email — respon dalam 24 jam</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">◎</div>
+            <div>
+              <div class="contact-text">Pati, Jawa Tengah</div>
+              <div class="contact-sub">Lokasi — open to remote</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">◆</div>
+            <div>
+              <div class="contact-text">Backend Developer</div>
+              <div class="contact-sub">Available for full-time &amp; freelance</div>
+            </div>
+          </div>
+        </div>
+        <div class="soft-skills">
+          <span class="soft-tag">Problem Solving</span>
+          <span class="soft-tag">Fast Learner</span>
+          <span class="soft-tag">Kerjasama Tim</span>
+          <span class="soft-tag">Adaptif</span>
+          <span class="soft-tag">Detail-Oriented</span>
+          <span class="soft-tag">Komunikatif</span>
+        </div>
+      </div>
+      <div class="contact-form-side">
+        <div class="form-title">Kirim Pesan</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <input type="text" class="form-input" placeholder="Nama Anda">
+          <input type="email" class="form-input" placeholder="Email Anda">
+          <textarea class="form-input" rows="4" placeholder="Pesan Anda..."></textarea>
+          <button onclick="alert('Terima kasih! Pesan Anda telah terkirim.')" style="background:var(--red);color:#fff;padding:12px 28px;border-radius:3px;font-size:13px;font-weight:600;letter-spacing:0.04em;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background 0.2s" onmouseover="this.style.background='#922B21'" onmouseout="this.style.background='#C0392B'">Kirim Pesan &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Yosa Luky Prasetyo &middot; Informatics Engineer &amp; Backend Developer &middot; Pati, Jawa Tengah
+</footer>
+
+</body>
+</html>
